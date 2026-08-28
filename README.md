@@ -6,6 +6,18 @@ Turn an unfinished but important idea into one traceable, AI-friendly Markdown d
 
 把用户尚未成熟但可能重要的想法接住，与用户共同发展，并保存为一份可追溯、AI 友好的 Markdown；想清楚不等于自动开工，作者始终保留最后启动权。
 
+## Design Philosophy / 设计哲学
+
+> *"Why file-based living artifacts over stateless agent memory?"*
+
+Agent conversations are inherently ephemeral; valuable feedback, raw intuitions, and evolutionary decisions often evaporate when a session ends. As Anthropic and Warp detailed in [*How Warp builds self-improving agents on Claude*](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude), **file-based artifacts are the single source of truth** for compounding human feedback and breaking agent statelessness.
+
+`i-have-an-idea` brings this exact self-improving and intent-preserving philosophy to product & creative ideation:
+
+1. **Living Markdown as Single Source of Truth**: Ideas are codified into a structured, traceable, and version-controlled document rather than lost in chat transcripts or opaque vector embeddings.
+2. **Human Feedback as the Evolution Engine**: Preserves raw author intent, separates facts from AI assumptions, and refines the idea through targeted human-in-the-loop dialogue.
+3. **Decoupling Thinking from Execution (The Intent Constitution)**: `status: shaped` never equals `implementation_authorization: granted`. The agent is empowered to co-evolve and critique, but never to usurp authorial agency and begin unauthorized implementation.
+
 ## What it does
 
 - Preserves the user's raw intent before discussion changes it.
