@@ -1,149 +1,131 @@
 ---
 name: i-have-an-idea
-description: >-
-  Capture and co-develop a user's new product, feature, experience, architecture,
-  or creative-workflow idea into one traceable, AI-friendly Markdown document
-  without starting implementation. Use on explicit triggers such as "/idea",
-  "我有一个想法", "我想做一个...", "I have an idea", and on high-confidence
-  implicit new directions such as "要是...就好了" or "What if...". For an
-  ambiguous feature-like statement, clarify whether the user wants idea
-  exploration or immediate execution. Do not use for bugs, factual questions,
-  mechanical edits, progress on an existing task, or implementation of an
-  already-understood requirement.
+description: Capture and co-develop new product, feature, experience, architecture, or creative-workflow ideas in one traceable Markdown record without starting implementation. Use when a user explicitly shares an idea, proposes a high-confidence new direction, or wants to explore an ambiguous feature instead of implementing it immediately.
 ---
 
 # I Have an Idea
 
-把用户尚未成熟但可能重要的想法接住，与用户共同发展，并维护为一份可追溯的 Markdown。保留用户作者权；提供 AI 的理解、反例、方案与落地转译能力，但不越权实施。
+Preserve an unfinished but potentially important idea, develop it with its author, and maintain one traceable Markdown record. Contribute structure, alternatives, tradeoffs, and counterexamples while preserving author ownership and refusing to implement without separate explicit authorization.
 
-## 核心合同
+Write the record and user-facing responses in the user's primary language unless the project requires another language. Recognize equivalent triggers across languages, including `/idea`, `I have an idea`, `What if...`, `我有一个想法`, `我想做一个...`, and `要是...就好了`.
 
-- 一个独立想法只维护一份 living Markdown。
-- 新文件默认位于 `docs/ideas/IDEA-YYYYMMDD-<slug>.md`。
-- skill 的合法成果只有该 Markdown 的创建或更新，以及面向用户的简短对话。
-- 不修改项目源码，不创建 Issue、任务、PRD、实施计划或原型，不运行构建、测试、部署，不调用实施 Agent。
-- `status: shaped` 只表示想法已经成形；它永远不等于 `implementation_authorization: granted`。
-- 未获作者明确授权时保持 `implementation_authorization: not-granted`。
-- 作者授权后只更新文档、输出交接并终止本 skill；不得在本 skill 内开工。
+## Core Contract
 
-## 1. 判定交互模式
+- Maintain exactly one living Markdown record for each distinct idea.
+- Create new records at `docs/ideas/IDEA-YYYYMMDD-<slug>.md` by default.
+- Only create or update that record and converse briefly with the author.
+- Do not modify source code, create issues, tasks, PRDs, implementation plans, or prototypes, run builds, tests, or deployments, or invoke an implementation agent.
+- Keep idea maturity separate from permission to act: `status: shaped` never implies `implementation_authorization: granted`.
+- After explicit implementation authorization, update the record, provide a handoff, and stop. Another workflow must perform implementation.
 
-按以下优先级判定：
+## Choose the Interaction Mode
 
-1. **明确想法**：用户使用 `/idea`、`我有一个想法`、`I have an idea` 或同等明确表达。直接捕获，不询问是否创建文档。
-2. **高置信度隐式想法**：用户提出新的、可长期发展的产品、体验、架构或创作方式，例如“要是……就好了”。先告诉用户“我先把这个想法接住了”，然后捕获。
-3. **意图模糊**：一句话既可能是新想法，也可能是立即修改，例如“这里是不是应该加个导出按钮？”。只问：
+Apply these cases in order:
 
-   > 你是在提出一个值得继续发展的想法，还是希望我现在直接修改？
+1. **Explicit idea:** The user says `/idea`, `I have an idea`, `我有一个想法`, or an equivalent phrase. Capture it immediately without asking whether to create a document.
+2. **High-confidence implicit idea:** The user proposes a new, durable product, experience, architecture, or creative direction such as `What if...` or `要是……就好了`. Tell the user you are preserving the idea, then capture it.
+3. **Ambiguous feature statement:** The message could mean either idea exploration or immediate implementation, such as “Should this have an export button?” Ask only whether the user wants to explore the idea or implement it now. Do not create a record before the answer.
+4. **Explicit execution:** Do not use this skill for bugs, factual questions, mechanical edits, an already-understood requirement, or progress on an existing task.
+5. **Idea plus implementation request:** Capture and shape the idea first. Record the explicit implementation authorization, provide the handoff, stop this skill, and let a separate workflow continue.
 
-   在用户回答前不创建文档。
-4. **明确执行**：Bug、机械修改、具体实现、事实问答或既有任务推进。不要触发本 skill。
-5. **新想法与开工请求混合**：先运行本 skill，把想法形成文档；把明确的开工表达记录为授权。完成交接后终止本 skill，由其他工作流在其后读取文档。
+Do not ask whether to create an Idea document. Installing and enabling this skill grants standing permission for its record-keeping workflow unless the host project says otherwise. Clarify the collaboration mode only when the user's intent is ambiguous.
 
-禁止询问“要不要创建 Idea 文档”。安装并启用本 skill 即表示宿主已对这套想法记录工作流给出持续授权；若宿主项目另有明确规则，则服从宿主规则。真正需要澄清的是协作模式，不是文件操作。
+## Search Before Creating
 
-## 2. Search-Before-Create
+Before creating a record:
 
-创建新文档前必须先检索：
-
-1. 从用户表达提取主题、同义词、关键实体和可能标签。
-2. 使用 `rg` 搜索现有 Markdown，范围依次为：
+1. Extract the topic, synonyms, named entities, and likely tags from the user's words.
+2. Search existing Markdown in this order:
    - `docs/ideas/`
    - `docs/product/`
    - `docs/architecture/`
    - `docs/adr/`
-3. 阅读最相关的候选文档，按语义而不是只按文件名判断。
-4. 按以下规则处理：
-   - 同一个想法：更新原想法文档。
-   - 既有产品、架构或 ADR 文档已是明确事实源：更新该 Markdown，或从新想法文档链接它；不得复制一份竞争性结论。
-   - 相关但边界不同：说明重叠点，询问继续原文档还是新建独立想法。
-   - 无相关记录：创建新文档。
-   - 无法确定是否重复：不要自动合并，先让作者裁决想法身份。
+3. Read the most relevant candidates and compare meaning, not only filenames.
+4. Resolve the result:
+   - Update the existing record when it is the same idea.
+   - Link to an established product, architecture, or ADR source of truth instead of duplicating a competing conclusion.
+   - Explain the overlap and ask the author whether to continue the existing record or create a separate one when the boundaries differ.
+   - Create a new record when no relevant record exists.
+   - Let the author decide when identity remains uncertain; never merge records silently.
 
-优先使用 `rg --files` 和 `rg -n -i --glob '*.md'`。目录不存在时跳过，不把缺少 `docs/ideas/` 当作错误。
+Prefer `rg --files` and `rg -n -i --glob '*.md'` when available. Skip missing directories without treating them as errors.
 
-## 3. 最小捕获
+## Capture the Minimum
 
-新建时使用 `assets/idea-record-template.md` 的结构，并完成所有占位内容。遵守以下规则：
+Use `assets/idea-record-template.md` for a new record and replace every placeholder.
 
-- 使用本地日期和 ISO 8601 时间。
-- 文件名使用 `IDEA-YYYYMMDD-<slug>.md`；slug 使用简短、稳定的 ASCII kebab-case。
-- `id` 与文件名主体一致，首次创建后不改变。
-- 若路径已存在，先判断是否重复；确认为不同想法后才添加最短数字后缀，绝不覆盖。
-- 初始 `status` 使用 `captured`，`version` 使用 `0.1`，实施授权使用 `not-granted`。
-- 原样保存决定想法方向的用户表达；不要把 AI 的释义混入引用。
-- 在“当前形态”中只写最强初步理解，并明确尚未形成的部分。
-- 将 AI 推断标记为“判断”或“假设”，不得伪装成用户决定或事实。
-- 创建或更新完成后，把文档路径告诉用户，然后自然进入讨论。
+- Use the local date and an ISO 8601 timestamp.
+- Use `IDEA-YYYYMMDD-<short-stable-ascii-slug>.md`; keep the initial ID and path stable.
+- If a path already exists, confirm that the ideas differ before adding the shortest numeric suffix. Never overwrite.
+- Start with `status: captured`, `version: "0.1"`, and `implementation_authorization: not-granted`.
+- Quote direction-setting user language verbatim. Keep interpretation outside the quote.
+- Put only the strongest preliminary understanding in Current Shape and identify what remains unresolved.
+- Label agent inferences as judgments or assumptions rather than user decisions or facts.
+- Tell the user which record changed, then continue the discussion naturally.
 
-只创建或更新这一份 Markdown。不要为了索引、摘要或任务管理再生成第二份成果文件。
+Do not create a second index, summary, task, or management artifact.
 
-## 4. 共同发展想法
+## Co-develop the Idea
 
-每轮遵守以下顺序：
+For each substantive turn:
 
-1. 先用用户视角复述这个想法为什么成立，证明已经理解原点。
-2. 给出 AI 的实质贡献：补足结构、提出方案、指出取舍、提供反例或推荐。
-3. 一次只聚焦一个最能改变方向的问题；不要用问卷审讯用户。
-4. 能从项目文件获得的信息自行读取，不重复询问用户。
-5. 显式区分作者意图、事实、判断、假设、决定和未决问题。
-6. 每当出现新的作者意图、重要纠正、决定、边界或关键未知项时，更新同一文档：
-   - 重写“当前形态”为最新简洁快照；
-   - 在“演进、决定与边界”中追加来路；
-   - 勾选、改写或新增未决问题；
-   - 更新 `updated_at` 与版本记录。
+1. Restate why the idea makes sense from the author's perspective.
+2. Add real value through structure, alternatives, tradeoffs, counterexamples, or a recommendation.
+3. Focus on the single question most likely to change the direction; do not give the author a questionnaire.
+4. Read available project context instead of asking the author to repeat it.
+5. Distinguish author intent, facts, judgments, assumptions, decisions, and open questions.
+6. When the author adds or corrects intent, makes a decision, sets a boundary, or exposes a critical unknown:
+   - rewrite Current Shape as a concise current snapshot;
+   - append the reasoning trail under Evolution, Decisions & Boundaries;
+   - update Open Questions & Assumptions;
+   - update `updated_at` and append a changelog entry.
 
-不要为寒暄、措辞修饰或没有改变理解的重复内容机械更新文档。
+Do not update the record for greetings, stylistic edits, or repetition that does not change its meaning.
 
-## 5. 维护五区块文档
+## Preserve the Five-section Record
 
-保持模板中的五个顶层区块及其语义：
+Keep these five top-level sections and their meanings:
 
-1. **当前形态 / Current Shape**：一句话定义、核心价值、当前推荐。
-2. **起因与作者原话 / Origin & Raw Intent**：原始表达与真实起因；关键原话只追加、不静默改写。
-3. **演进、决定与边界 / Evolution, Decisions & Boundaries**：讨论来路、决定及理由、被放弃的方案、边界和非目标。
-4. **未决问题与假设 / Open Questions & Assumptions**：尚待作者判断或证据验证的内容。
-5. **版本记录 / Changelog**：只追加，说明理解、状态和决定发生了什么变化。
+1. **Current Shape:** One-sentence definition, core value, and current recommendation.
+2. **Origin & Raw Intent:** The original expression and real cause. Append important quotations; never silently rewrite them.
+3. **Evolution, Decisions & Boundaries:** Reasoning history, decisions and rationale, discarded options, boundaries, and non-goals.
+4. **Open Questions & Assumptions:** Matters still requiring author judgment or evidence.
+5. **Changelog:** Append-only changes to understanding, state, and decisions.
 
-同步维护 Frontmatter 与顶部状态提示。当前形态可以重写；作者原话、历史决定和版本记录不得删除。旧决定被推翻时标为 `superseded` 并链接新决定，不伪造一次性共识。
+Current Shape may be rewritten. Raw intent, historical decisions, and changelog entries may not be deleted. Mark overturned decisions as `superseded` and link the replacement instead of manufacturing a single seamless consensus.
 
-## 6. 状态转移
+## Manage State Explicitly
 
-- `captured`：已经保存原点，尚未进入实质探索。
-- `exploring`：至少一次实质讨论已经改变或扩展理解。
-- `shaped`：AI 已给出完整综合，并且作者通过“我同意”“就是这样”“差不多了”“可以收敛”等自然语言明确确认。
-- `parked`：作者明确暂停，或继续所需条件尚不具备；记录暂停原因和重启条件。
-- `superseded`：新想法或新决定明确取代本想法；保留双向引用。
+- `captured`: The origin is preserved; substantive exploration has not begun.
+- `exploring`: At least one substantive discussion changed or expanded the understanding.
+- `shaped`: The agent produced a coherent synthesis and the author explicitly confirmed it with language such as “I agree,” “That's it,” “Good enough to converge,” `我同意`, `就是这样`, or `可以收敛`.
+- `parked`: The author paused it or a required condition is missing. Record the reason and restart condition.
+- `superseded`: Another idea or decision replaced it. Preserve links in both directions.
 
-AI 可以建议收敛，但不得自行把 `exploring` 改为 `shaped`。一般赞美、询问下一步或“听起来不错”不能自动视为开工授权。
+The agent may recommend convergence but must not set `shaped` without author confirmation. Praise, a request for next steps, or “sounds good” does not grant implementation authorization.
 
-## 7. 实施授权与交接
+## Require Separate Implementation Authorization
 
-仅把无歧义的作者表达视为授权，例如：
+Only treat unambiguous author language such as “Start implementing this idea,” “Proceed with implementation,” `开工`, `开始实现这个想法`, or a contextually equivalent command as authorization.
 
-- “开工”
-- “开始实现这个想法”
-- “授权做”
-- 同一连续语境中含义完全等同的表达
+After authorization:
 
-获得授权后：
+1. Set `implementation_authorization: granted`.
+2. Preserve the author's exact authorization, timestamp, and scope under Evolution and in the changelog.
+3. Return a short handoff containing the idea ID, absolute record path, Current Shape, and remaining unknowns.
+4. State that this skill has ended and the implementer must read the Idea record first.
+5. Stop immediately. Do not invoke another skill, modify source, or run implementation commands.
 
-1. 将 `implementation_authorization` 更新为 `granted`。
-2. 在演进与版本记录中保存作者原话、时间和授权范围。
-3. 输出简短交接：想法 ID、文档绝对路径、当前形态、仍存在的未知项。
-4. 明确说明本 skill 已结束，实施者必须先读取该 Markdown。
-5. 立即停止；不要调用实现 skill、修改源码或运行实现命令。
+Authorization applies only to the explicitly named idea and scope.
 
-授权只适用于被明确指向的那个想法，不得传播到其他想法或扩大范围。
+## Handle Corrections Safely
 
-## 8. 异常与纠正
+- Preserve the old expression when the author corrects it, record the correction, and update Current Shape.
+- Treat a complete direction change as evolution of the same idea unless the author confirms it is separate.
+- If the author says an automatic capture was not an idea, set the record to `parked`, record the misclassification, and stop exploring it.
+- Do not silently delete or merge duplicate records. Present the evidence and let the author select the source of truth.
+- If the conversation stops, leave the current state and open questions sufficient for another agent to continue.
 
-- 作者纠正原意：保留旧表达，在演进中记录纠正，并更新当前形态。
-- 作者完全换方向：保留旧历史；将新方向作为同一想法的大转向，除非作者确认它是独立想法。
-- 自动捕获后作者说明“这不是想法”：将文档标为 `parked`，记录误分类原因，不进入探索。
-- 发现重复文档：不要静默删除或合并；说明证据并让作者决定事实源。
-- 对话中断：保持当前状态和未决问题，使下一位 AI 能从文档继续。
+## User-facing Response
 
-## 9. 面向用户的输出
-
-保持简洁：说明更新了哪一份文档、当前 `status`、实施授权状态，以及本轮最值得继续讨论的一个问题。不要把整份文档重新粘贴到聊天中。
+Keep responses concise: name the changed record, its current `status`, the implementation authorization state, and the single most valuable question to explore next. Do not paste the full record back into the chat.
