@@ -1,6 +1,7 @@
 # I Have an Idea
 
 [![skills.sh](https://skills.sh/b/isdou/i-have-an-idea-skill)](https://skills.sh/isdou/i-have-an-idea-skill)
+[![Intent-Preserving Protocol](https://img.shields.io/badge/IPP-Compliant-success.svg)](https://github.com/isdou/intent-preserving-protocol)
 
 Turn an unfinished but important idea into one traceable, AI-friendly Markdown document—without treating a shaped idea as permission to implement it.
 
