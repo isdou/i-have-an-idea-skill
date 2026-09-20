@@ -28,7 +28,17 @@ Agent conversations are inherently ephemeral; valuable feedback, raw intuitions,
 - Separates idea maturity from implementation authorization.
 - Stops at a documented handoff after the author explicitly authorizes implementation.
 
-The workflow is Chinese-first. Its trigger metadata also recognizes common English phrases such as `I have an idea` and `What if...`.
+The workflow follows the user's language. Its trigger metadata recognizes common English and Chinese phrases such as `I have an idea`, `What if...`, `我有一个想法`, and `要是...就好了`.
+
+## Where it fits
+
+`i-have-an-idea` is a pre-spec workflow. It turns an unshaped request into a versioned Idea record before a product-spec or implementation workflow begins:
+
+```text
+raw idea → idea shaping → author-confirmed Idea record → explicit authorization → downstream workflow
+```
+
+The explicit authorization boundary prevents an agent from treating “we understand the idea” as “start writing code.”
 
 ## Install
 
@@ -40,6 +50,13 @@ To target Codex explicitly:
 
 ```bash
 npx skills add isdou/i-have-an-idea-skill --skill i-have-an-idea -a codex
+```
+
+For Warp or Oz, copy the skill into a project or global Agent Skills directory:
+
+```bash
+mkdir -p .agents/skills
+cp -R skills/i-have-an-idea .agents/skills/
 ```
 
 ## Try it
