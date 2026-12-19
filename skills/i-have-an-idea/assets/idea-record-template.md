@@ -1,6 +1,6 @@
 ---
 id: "IDEA-YYYYMMDD-<slug>"
-title: "<简洁标题>"
+title: "<concise title>"
 status: "captured"
 version: "0.1"
 created_at: "<ISO-8601>"
@@ -12,51 +12,51 @@ related_documents: []
 supersedes: []
 ---
 
-# Idea: <简洁标题>
+# Idea: <concise title>
 
 > [!IMPORTANT]
-> 状态：`captured` · 实施授权：`not-granted`。想法成形不代表获准开工。
+> Status: `captured` · Implementation authorization: `not-granted`. A shaped idea is not permission to implement it.
 
-## 1. 当前形态 / Current Shape
+## 1. Current Shape
 
-- **一句话定义**：<AI 对想法的最强初步理解；尚未确认时明确标注>
-- **核心价值**：<它可能为谁解决什么问题>
-- **当前推荐**：尚未形成，等待共同讨论。
+- **One-sentence definition:** <the agent's strongest preliminary understanding; label it when unconfirmed>
+- **Core value:** <who it may help and what problem it may solve>
+- **Current recommendation:** Not formed yet; continue developing the idea with its author.
 
-## 2. 起因与作者原话 / Origin & Raw Intent
+## 2. Origin & Raw Intent
 
-- **提出时间**：<ISO-8601>
-- **起因或痛点**：<为什么会出现这个想法>
-- **作者原话**：
+- **Proposed at:** <ISO-8601>
+- **Cause or pain point:** <why the idea appeared>
+- **Author's exact words:**
 
-> <逐字保存决定方向的用户表达>
+> <verbatim direction-setting user language>
 
-## 3. 演进、决定与边界 / Evolution, Decisions & Boundaries
+## 3. Evolution, Decisions & Boundaries
 
-### 演进
+### Evolution
 
-- **v0.1 · <日期> · 初始捕获**：<AI 初步理解；标明“判断”或“假设”>
+- **v0.1 · <date> · Initial capture:** <preliminary agent understanding, labeled as a judgment or assumption>
 
-### 已形成的决定
+### Decisions
 
-- 暂无。只有作者确认的选择才能写为决定。
+- None yet. Only author-confirmed choices belong here.
 
-### 边界与非目标
+### Boundaries and non-goals
 
-- 尚未形成。
+- Not formed yet.
 
-## 4. 未决问题与假设 / Open Questions & Assumptions
+## 4. Open Questions & Assumptions
 
-### 未决问题
+### Open questions
 
-- [ ] <最能改变方向的一个问题>
+- [ ] <the single question most likely to change the direction>
 
-### 待验证假设
+### Assumptions to validate
 
-- **假设**：<尚未验证的推断；不得写成事实>
+- **Assumption:** <unverified inference; do not present it as fact>
 
-## 5. 版本记录 / Changelog
+## 5. Changelog
 
-| 版本 | 日期 | 状态 | 变化 |
+| Version | Date | Status | Change |
 |---|---|---|---|
-| 0.1 | <YYYY-MM-DD> | `captured` | 保存作者原话、起因与 AI 的初步理解。 |
+| 0.1 | <YYYY-MM-DD> | `captured` | Preserved the author's raw intent, origin, and the agent's preliminary understanding. |
